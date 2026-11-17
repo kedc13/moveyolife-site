@@ -2,66 +2,79 @@
   "shopUrl": "",
   "confessions": [
     {
-      "from": "Workshop participant",
-      "time": "Sun 8:14 PM",
-      "text": [
-        "I haven’t cried like that in years. In a good way. I left feeling lighter than I have since before the baby."
+      "from": "Devin",
+      "time": "",
+      "screenshots": [
+        "images/testimonials/devin.webp",
+        "images/testimonials/devin-2.webp"
       ]
     },
     {
-      "from": "Retreat participant",
-      "time": "Screenshot",
-      "screenshot": ""
-    },
-    {
-      "from": "Private session",
-      "time": "Mon 4:47 PM",
-      "text": [
-        "Okay I have to tell you something.",
-        "I used the breathwork thing in the car before my interview today. Hands were shaking, heart going crazy, the whole thing. Four counts in, hold, six out, like you showed us.",
-        "I walked in calm. Like actually calm. And I got the job!!",
-        "Thank you for giving me something I can take with me."
-      ]
-    },
-    {
-      "from": "Thursday class",
-      "time": "Thu 7:02 PM",
-      "photo": "Photo from class",
-      "text": [
-        "Look at us!!",
-        "Best Thursday of my whole week. Same time next week?"
+      "from": "Taylore",
+      "time": "",
+      "screenshots": [
+        "images/testimonials/taylore-1.webp",
+        "images/testimonials/taylore-2.webp",
+        "images/testimonials/taylore-3.webp"
       ],
       "work": true
     },
     {
-      "from": "Workplace group",
-      "time": "Screenshot",
-      "screenshot": "",
-      "work": true
-    },
-    {
-      "from": "Retreat participant",
-      "time": "Wed 9:38 PM",
-      "text": [
-        "Three days in the mountains and I finally remembered what my body feels like when it isn’t bracing for something.",
-        "I didn’t realize how long I’d been holding my breath. Not just in class. In my life.",
-        "Already counting down to the next one."
+      "from": "Anastasia",
+      "time": "",
+      "screenshots": [
+        "images/testimonials/anastasia.webp"
       ]
     },
     {
-      "from": "Workplace group",
-      "time": "Fri 2:15 PM",
-      "photo": "Photo from offsite",
-      "text": [
-        "My team still talks about it. Best offsite we’ve done, and nobody had to do a trust fall."
+      "from": "Trena",
+      "time": "",
+      "screenshots": [
+        "images/testimonials/trena.webp",
+        "images/testimonials/trena-2.webp"
+      ]
+    },
+    {
+      "from": "Ken",
+      "time": "",
+      "screenshots": [
+        "images/testimonials/ken.webp"
+      ]
+    },
+    {
+      "from": "Heidi",
+      "time": "",
+      "screenshots": [
+        "images/testimonials/heidi.webp"
+      ]
+    },
+    {
+      "from": "Sara",
+      "time": "",
+      "screenshots": [
+        "images/testimonials/sara.webp"
       ],
       "work": true
     },
     {
-      "from": "Thursday class",
-      "time": "Thu 9:51 PM",
-      "text": [
-        "Just wanted to say thank you. That’s it. That’s the text."
+      "from": "Kylee",
+      "time": "",
+      "screenshots": [
+        "images/testimonials/kylee.webp"
+      ]
+    },
+    {
+      "from": "Jeff",
+      "time": "",
+      "screenshots": [
+        "images/testimonials/jeff.webp"
+      ]
+    },
+    {
+      "from": "George",
+      "time": "",
+      "screenshots": [
+        "images/testimonials/george.webp"
       ]
     }
   ],

@@ -219,6 +219,7 @@ function listEditor({ items, file, title, addLabel, blank, render, onChange }) {
 
 // ---------- views ----------
 const head = (h, p) => el("div", {}, el("h1", {}, h), el("p", { class: "lead" }, p));
+const shotsOf = c => Array.isArray(c.screenshots) ? c.screenshots : ("screenshot" in c ? (c.screenshot ? [c.screenshot] : []) : null);
 const fmtDay = d => d ? MON[+d.slice(5, 7) - 1] + " " + (+d.slice(8)) : "";
 const VIEWS = {
   events() {
@@ -248,15 +249,26 @@ const VIEWS = {
     const items = files.content.data.confessions;
     return [head("Confessionals", "Messages people sent after they moved. Shown on Home; tick “Work with Mo” to also show one there."),
       listEditor({ items, file: "content", addLabel: "Add message",
-        title: (c, i) => (i + 1) + " · " + ("screenshot" in c ? "Screenshot" : "Text message") + (c.from ? " · " + c.from : "") + ("screenshot" in c && !c.screenshot ? " · hidden until a screenshot is added" : ""),
+        title: (c, i) => { const sh = shotsOf(c); return (i + 1) + " · " + (sh ? (sh.length > 1 ? sh.length + " screenshots" : "Screenshot") : "Text message") + (c.from ? " · " + c.from : "") + (sh && !sh.filter(Boolean).length ? " · hidden until a screenshot is added" : ""); },
         blank: () => ({ from: "", time: "", text: [] }),
         render: (c, ch, draw) => {
-          const isShot = "screenshot" in c;
+          if ("screenshot" in c) { c.screenshots = c.screenshot ? [c.screenshot] : []; delete c.screenshot; }
+          const isShot = Array.isArray(c.screenshots);
           const out = [
-            select("Type", isShot ? "shot" : "text", [["text", "Text message"], ["shot", "Screenshot"]], v => { if (v === "shot") { c.screenshot = c.screenshot || ""; delete c.text; delete c.photo; } else { delete c.screenshot; c.text = c.text || []; } ch(); draw(); }),
+            select("Type", isShot ? "shot" : "text", [["text", "Text message"], ["shot", "Screenshot"]], v => { if (v === "shot") { c.screenshots = c.screenshots || []; delete c.text; delete c.photo; } else { delete c.screenshots; c.text = c.text || []; } ch(); draw(); }),
             input("From", c.from, v => { c.from = v; ch(); }, { placeholder: "Thursday class" }),
             input("Time label", c.time, v => { c.time = v; ch(); }, { placeholder: "Thu 7:02 PM" })];
-          if (isShot) out.push(photoField("Screenshot", c.screenshot, v => { c.screenshot = v; ch(); }, { library: false, emptyText: "Needs screenshot", hint: "Hidden on the site until you add one." }));
+          if (isShot) {
+            const list = c.screenshots;
+            list.forEach((p, k) => out.push(el("div", { class: "full" },
+              photoField(list.length > 1 ? "Screen " + (k + 1) + " of " + list.length : "Screenshot", p, v => { if (v) list[k] = v; else list.splice(k, 1); ch(); draw(); }, { library: false }),
+              list.length > 1 ? el("div", { class: "row", style: "margin-top:8px" },
+                el("button", { class: "btn sm", type: "button", disabled: k === 0, onclick: () => { [list[k - 1], list[k]] = [list[k], list[k - 1]]; ch(); draw(); } }, "Move earlier"),
+                el("button", { class: "btn sm", type: "button", disabled: k === list.length - 1, onclick: () => { [list[k + 1], list[k]] = [list[k], list[k + 1]]; ch(); draw(); } }, "Move later")) : "")));
+            out.push(el("div", { class: "full" },
+              el("button", { class: "btn sm", type: "button", onclick: () => { pickCb = v => { list.push(v); ch(); draw(); }; $("file").click(); } }, list.length ? "Add another screen" : "Upload screenshot"),
+              el("p", { class: "hint", style: "margin:8px 0 0" }, list.length ? "Long messages: add each screen in order. Visitors flip through them inside the card." : "Hidden on the site until you add one.")));
+          }
           else {
             out.push(input("Message", (c.text || []).join("\n\n"), v => { c.text = v.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean); ch(); }, { full: true, multiline: true, rows: 5, help: "Leave a blank line between bubbles." }));
             out.push(photoField("Photo in the thread (optional)", c.photo, v => { if (v) c.photo = v; else delete c.photo; ch(); }));
