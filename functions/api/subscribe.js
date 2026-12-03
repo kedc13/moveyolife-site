@@ -31,7 +31,10 @@ export async function onRequestPost({ request, env }) {
 
   const source = SOURCES.includes(data.source) ? data.source : "home";
   const group = source === "books" ? (env.SENDER_GROUP_BOOKS || env.SENDER_GROUP_ID) : env.SENDER_GROUP_ID;
+  // Optional first name: plain text only, trimmed and capped.
+  const firstname = String(data.firstname || "").replace(/[<>"\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
   const body = { email, trigger_automation: true };
+  if (firstname) body.firstname = firstname;
   if (group) body.groups = [group];
 
   let res;
