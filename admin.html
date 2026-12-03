@@ -118,7 +118,7 @@ async function loadAll() {
   try { await loadFile("events"); await loadFile("content"); }
   catch (e) { status("Couldn’t connect (" + e.message + "). Check the repo name and token."); return false; }
   files.events.data = normEvents(files.events.data);
-  const c = files.content.data; ["confessions", "offers", "apparel", "online"].forEach(k => { if (!Array.isArray(c[k])) c[k] = []; });
+  const c = files.content.data; ["confessions", "offers"].forEach(k => { if (!Array.isArray(c[k])) c[k] = []; });
   status("All changes published"); return true;
 }
 async function putFile(path, base64, sha, message) {
@@ -292,30 +292,15 @@ const VIEWS = {
   },
   shop() {
     const c = files.content.data;
-    return [head("Shop", "Apparel and online offerings on the Shop page."),
-      el("div", { class: "card" }, el("div", { class: "grid" }, input("Store link (Printify)", c.shopUrl, v => { c.shopUrl = v.trim(); mark("content"); }, { full: true, type: "url", placeholder: "https://your-store.printify.me", help: "Adds a “Shop apparel” button, and product tiles open the store unless they have their own link." }))),
-      el("h2", { style: "font:700 13px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;margin:12px 0 0" }, "Apparel"),
-      listEditor({ items: c.apparel, file: "content", addLabel: "Add product",
-        title: (a, i) => (i + 1) + (a.name ? " · " + a.name : ""),
-        blank: () => ({ name: "", note: "", price: "", tone: "sand" }),
-        render: (a, ch) => [
-          input("Name", a.name, v => { a.name = v; ch(); }),
-          input("Price", a.price, v => { a.price = v; ch(); }, { placeholder: "$35" }),
-          input("Details", a.note, v => { a.note = v; ch(); }, { placeholder: "Black · S–XXL" }),
-          select("Tile color (when no photo)", a.tone, [["sand", "Sand"], ["mist", "Mist"], ["ink", "Ink"]], v => { a.tone = v; ch(); }),
-          input("Buy link (optional)", a.link, v => { if (v) a.link = v; else delete a.link; ch(); }, { full: true, type: "url", placeholder: "https://…" }),
-          photoField("Product photo (optional)", a.image, v => { if (v) a.image = v; else delete a.image; ch(); }, { hint: "Without a photo, the tile shows the logo." })
-        ] }),
-      el("h2", { style: "font:700 13px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;margin:24px 0 0" }, "Online classes + courses"),
-      listEditor({ items: c.online, file: "content", addLabel: "Add online offering",
-        title: (o, i) => String(i + 1).padStart(2, "0") + (o.name ? " · " + o.name : ""),
-        blank: () => ({ name: "", text: "", status: "Coming soon" }),
-        render: (o, ch) => [
-          input("Name", o.name, v => { o.name = v; ch(); }),
-          input("Status label", o.status, v => { o.status = v; ch(); }, { placeholder: "Coming soon / Enroll" }),
-          input("Description", o.text, v => { o.text = v; ch(); }, { full: true, multiline: true }),
-          input("Link (optional)", o.link, v => { if (v) o.link = v; else delete o.link; ch(); }, { full: true, type: "url", placeholder: "https://…", help: "Adds a link on the status label." })
-        ] })];
+    const set = k => v => { if (v.trim()) c[k] = v; else delete c[k]; mark("content"); };
+    return [head("Shop", "One header image and a button out to your Printify store. Empty fields use the text shown in grey."),
+      el("div", { class: "card" }, el("div", { class: "grid" },
+        input("Store link (Printify)", c.shopUrl, v => { c.shopUrl = v.trim(); mark("content"); }, { full: true, type: "url", placeholder: "https://your-store.printify.me", help: "The button and the header image open this in a new tab. Leave empty to show “Opening soon”." }),
+        input("Headline", c.shopHeadline, set("shopHeadline"), { full: true, placeholder: "Take MOVE with you." }),
+        input("Intro line", c.shopText, set("shopText"), { full: true, placeholder: "Shirts, hats and more from MOVE YO LIFE." }),
+        input("Small print (optional)", c.shopNote, set("shopNote"), { full: true, placeholder: "Every purchase supports the work of MOVE YO LIFE." }),
+        input("Button label", c.shopCta, set("shopCta"), { placeholder: "Shop now" }),
+        photoField("Header image", c.shopImage, v => { if (v) c.shopImage = v; else delete c.shopImage; mark("content"); }, { hint: "Wide photos work best (16:9). Without one, a default brand photo shows." })))];
   }
 };
 function drawTabs() {
